@@ -253,6 +253,85 @@
       </div>
     </section>
 
+    <!-- Graphic "Why It Matters: Impact → Protection" Story Section -->
+    <section class="rounded-3xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3.5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400" data-i18n="whyTag"></span>
+          <h2 class="text-lg sm:text-xl font-black" data-i18n="whyTitle"></h2>
+        </div>
+        <!-- Visual 3-Step Flow Pill -->
+        <div class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500/15 via-amber-500/15 to-emerald-500/15 text-[var(--foreground)]">
+          <span>🌾</span>
+          <span>→</span>
+          <span>🫧</span>
+          <span>→</span>
+          <span>🛡️</span>
+          <span data-i18n="whyFlow"></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <!-- Impact 1: Pesticides -->
+        <div class="rounded-2xl bg-gradient-to-br from-rose-500/10 to-orange-500/10 border border-rose-500/25 p-3.5 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-rose-500/15 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none">
+                <path d="M24 6 L38 12 V23 C38 32 31 39 24 42 C17 39 10 32 10 23 V12 Z" fill="#F43F5E" opacity="0.2" stroke="#E11D48" stroke-width="2.5"/>
+                <circle cx="24" cy="24" r="6" fill="#10B981" class="anim-sparkle"/>
+                <path d="M21 24 L23 26 L27 22" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-black text-rose-600 dark:text-rose-400" data-i18n="imp1Tag"></p>
+              <h3 class="text-sm font-black leading-snug" data-i18n="imp1Title"></h3>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="imp1Risk"></p>
+          <div class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" data-i18n="imp1Fix"></div>
+        </div>
+
+        <!-- Impact 2: Fertilizers / Nitrates -->
+        <div class="rounded-2xl bg-gradient-to-br from-amber-500/10 to-yellow-500/10 border border-amber-500/25 p-3.5 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none">
+                <circle cx="24" cy="26" r="12" fill="#22C55E" opacity="0.25"/>
+                <path d="M24 14 C18 18, 15 26, 20 34 C28 34, 33 26, 24 14Z" fill="#16A34A" class="anim-float"/>
+                <circle cx="34" cy="14" r="3" fill="#F59E0B" class="anim-bubble-1"/>
+                <circle cx="15" cy="16" r="2.5" fill="#38BDF8" class="anim-bubble-2"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-black text-amber-600 dark:text-amber-400" data-i18n="imp2Tag"></p>
+              <h3 class="text-sm font-black leading-snug" data-i18n="imp2Title"></h3>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="imp2Risk"></p>
+          <div class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" data-i18n="imp2Fix"></div>
+        </div>
+
+        <!-- Impact 3: Daily Plastics & Fumes -->
+        <div class="rounded-2xl bg-gradient-to-br from-violet-500/10 to-sky-500/10 border border-violet-500/25 p-3.5 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-violet-500/15 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none">
+                <path d="M14 20 H34 L31 38 H17 Z" fill="#8B5CF6" opacity="0.25" stroke="#7C3AED" stroke-width="2.2"/>
+                <path d="M20 15 Q22 10 20 7" stroke="#F43F5E" stroke-width="2" stroke-linecap="round" class="anim-steam-1"/>
+                <path d="M28 15 Q30 10 28 7" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round" class="anim-steam-2"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-black text-violet-600 dark:text-violet-400" data-i18n="imp3Tag"></p>
+              <h3 class="text-sm font-black leading-snug" data-i18n="imp3Title"></h3>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="imp3Risk"></p>
+          <div class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" data-i18n="imp3Fix"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Part 1: 4 Lush Full-Color Animated Story Tiles -->
     <section class="space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2 px-1">
@@ -509,6 +588,22 @@
         washDemoBtn: "🫧 Tap to Wash the Grapes!",
         washDoneBtn: "✨ Sparkling Clean! (Tap to Reset)",
 
+        whyTag: "Why This Matters",
+        whyTitle: "How Residues Affect Health & How Habits Protect Us",
+        whyFlow: "Safer Plate",
+        imp1Tag: "Pesticide Risk",
+        imp1Title: "Hormone & Cancer Concerns",
+        imp1Risk: "Long-term exposure to certain pesticide residues is linked to hormone disruption and increased risk of certain cancers.",
+        imp1Fix: "🛡️ Mitigation: Running water + 1% baking soda or 2% salt soak cuts 60–80%+ of surface spray.",
+        imp2Tag: "Fertilizer Excess",
+        imp2Title: "High Nitrates in Leafy Greens",
+        imp2Risk: "Overuse of nitrogen fertilizers can leave excess nitrates on outer leaves and vegetables.",
+        imp2Fix: "🛡️ Mitigation: Trim outer leaves + blanch 1–3 mins (discard water) + eat varied seasonal produce.",
+        imp3Tag: "Hidden Plastics",
+        imp3Title: "Microplastics & Pan Fumes",
+        imp3Risk: "Hot tea in paper cups leaches ~25,000 microplastics; scratched or overheated pans shed polymer particles.",
+        imp3Fix: "🛡️ Mitigation: Steel/clay cups + low–medium pan heat + wooden/silicone spoons.",
+
         part1Title: "🍇 4 Crisp Steps to Wash Produce",
         part1Sub: "Grapes, apples & daily veggies",
 
@@ -593,6 +688,22 @@
         washDemoBtn: "🫧 अंगूर धोने के लिए टैप करें!",
         washDoneBtn: "✨ एकदम चमकदार! (फिर से देखें)",
 
+        whyTag: "यह क्यों ज़रूरी है?",
+        whyTitle: "कीटनाशक व खाद का असर और आसान बचाव",
+        whyFlow: "सुरक्षित थाली",
+        imp1Tag: "कीटनाशक जोखिम",
+        imp1Title: "हार्मोन और कैंसर का खतरा",
+        imp1Risk: "कुछ कीटनाशकों के लंबे समय तक संपर्क से हार्मोन असंतुलन और कुछ प्रकार के कैंसर का जोखिम बढ़ सकता है।",
+        imp1Fix: "🛡️ बचाव: बहता पानी + 1% बेकिंग सोडा या 2% नमक घोल सतह के 60–80%+ अवशेष हटाता है।",
+        imp2Tag: "अधिक उर्वरक (खाद)",
+        imp2Title: "पत्तेदार सब्ज़ियों में नाइट्रेट",
+        imp2Risk: "नाइट्रोजन खाद के अधिक उपयोग से बाहरी पत्तों और सब्ज़ियों पर अतिरिक्त नाइट्रेट जमा हो सकते हैं।",
+        imp2Fix: "🛡️ बचाव: बाहरी पत्ते हटाएं + 1–3 मिनट ब्लांच करें (पानी फेंक दें) + मौसमी विविधता रखें।",
+        imp3Tag: "छिपा प्लास्टिक",
+        imp3Title: "माइक्रोप्लास्टिक और पैन का धुआं",
+        imp3Risk: "पेपर कप में गर्म चाय से ~25,000 माइक्रोप्लास्टिक घुलते हैं; खरोंच वाले पैन कण छोड़ सकते हैं।",
+        imp3Fix: "🛡️ बचाव: स्टील/मिट्टी के कप + धीमी आंच + लकड़ी/सिलिकॉन चम्मच।",
+
         part1Title: "🍇 फल-सब्ज़ी साफ़ करने के 4 आसान स्टेप्स",
         part1Sub: "अंगूर, सेब और रोज़ की सब्ज़ियाँ",
 
@@ -676,6 +787,22 @@
         stat4: "સુરક્ષિત તાપ",
         washDemoBtn: "🫧 દ્રાક્ષ ધોવા માટે ટૅપ કરો!",
         washDoneBtn: "✨ એકદમ ચમકદાર! (ફરી જુઓ)",
+
+        whyTag: "આ કેમ જરૂરી છે?",
+        whyTitle: "જંતુનાશક અને ખાતરની અસર તથા સરળ બચાવ",
+        whyFlow: "સુરક્ષિત થાળી",
+        imp1Tag: "જંતુનાશક જોખમ",
+        imp1Title: "હોર્મોન અને કેન્સરનું જોખમ",
+        imp1Risk: "કેટલાક જંતુનાશકોના લાંબા ગાળાના સંપર્કથી હોર્મોન અસંતુલન અને અમુક કેન્સરનું જોખમ વધી શકે છે.",
+        imp1Fix: "🛡️ બચાવ: વહેતું પાણી + 1% બેકિંગ સોડા અથવા 2% મીઠું સપાટીના 60–80%+ અવશેષો ઘટાડે છે.",
+        imp2Tag: "વધુ ખાતર (ફર્ટિલાઇઝર)",
+        imp2Title: "પાંદડાવાળી શાકભાજીમાં નાઇટ્રેટ",
+        imp2Risk: "નાઇટ્રોજન ખાતરના વધુ ઉપયોગથી બહારના પાંદડા અને શાકભાજી પર વધારાના નાઇટ્રેટ રહી શકે છે.",
+        imp2Fix: "🛡️ બચાવ: બહારના પાંદડા કાઢો + 1–3 મિનિટ બ્લાન્ચ કરો (પાણી ફેંકી દો) + મોસમી વિવિધતા રાખો.",
+        imp3Tag: "છુપાયેલું પ્લાસ્ટિક",
+        imp3Title: "માઇક્રોપ્લાસ્ટિક અને પેનનો ધુમાડો",
+        imp3Risk: "પેપર કપમાં ગરમ ચાથી ~25,000 માઇક્રોપ્લાસ્ટિક છૂટે છે; ઉઝરડાવાળા પેન કણો છોડી શકે છે.",
+        imp3Fix: "🛡️ બચાવ: સ્ટીલ/માટીના કપ + ધીમો તાપ + લાકડા/સિલિકોન ચમચો.",
 
         part1Title: "🍇 ફળ-શાકભાજી સાફ કરવાના 4 સરળ પગલાં",
         part1Sub: "દ્રાક્ષ, સફરજન અને રોજની શાકભાજી",
