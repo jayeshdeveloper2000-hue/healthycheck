@@ -470,7 +470,7 @@
           <h2 class="text-lg font-black flex items-center gap-2"><span>🏆</span><span data-i18n="checkTitle"></span></h2>
           <p class="text-xs text-[var(--muted-foreground)]" data-i18n="checkSub"></p>
         </div>
-        <span id="score-badge" class="inline-flex items-center rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white px-4 py-1 text-xs font-black shadow-sm">0 / 5</span>
+        <span id="score-badge" class="inline-flex items-center rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white px-4 py-1 text-xs font-black shadow-sm">0 / 4</span>
       </div>
       <div id="checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2 relative z-10"></div>
       <div id="celebration-banner" class="hidden rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white p-3.5 text-center text-xs sm:text-sm font-black shadow-md anim-pop relative z-10" data-i18n="celebrate"></div>
@@ -564,14 +564,13 @@
         panSwapBody: "Never heat empty • Low/medium flame • Use wood or silicone spoons (never metal!) • Replace scratched/peeling pans (or use Cast Iron / Steel).",
 
         checkTitle: "Family Hero Checklist",
-        checkSub: "Tap all 5 habits to launch confetti!",
+        checkSub: "Tap all 4 habits to launch confetti!",
         celebrate: "🌟 Woohoo! Your family is a Healthy Check Kitchen Hero today!",
         checks: [
           "Washed fruit under running water",
           "Used baking soda / 2% salt soak for grapes",
           "Used steel, glass, or clay cup for hot tea",
-          "Cooked on low–medium heat on non-stick pan",
-          "Used wooden or silicone spoon (no metal)"
+          "Cooked on low–medium heat on non-stick pan"
         ],
 
         curatorTitle: "💚 Special Thanks to Our Curators",
@@ -649,14 +648,13 @@
         panSwapBody: "खाली पैन गर्म न करें • धीमी/मध्यम आंच • केवल लकड़ी या सिलिकॉन चम्मच (धातु का नहीं!) • खरोंच वाले पैन बदल दें (या लोहा/स्टील चुनें)।",
 
         checkTitle: "परिवार हीरो चेकलिस्ट",
-        checkSub: "सभी 5 आदतों पर टैप करके कन्फेटी चलाएं!",
+        checkSub: "सभी 4 आदतों पर टैप करके कन्फेटी चलाएं!",
         celebrate: "🌟 शाबाश! आज आपका परिवार हेल्दी चेक किचन हीरो है!",
         checks: [
           "फल-सब्ज़ी को बहते पानी में धोया",
           "अंगूर को बेकिंग सोडा / 2% नमक में भिगोया",
           "गर्म चाय के लिए स्टील/कांच/मिट्टी का कप लिया",
-          "नॉन-स्टिक पैन पर धीमी–मध्यम आंच रखी",
-          "लकड़ी या सिलिकॉन का चम्मच इस्तेमाल किया (धातु का नहीं)"
+          "नॉन-स्टिक पैन पर धीमी–मध्यम आंच रखी"
         ],
 
         curatorTitle: "💚 हमारे क्यूरेटर्स का विशेष धन्यवाद",
@@ -734,14 +732,13 @@
         panSwapBody: "ખાલી પેન ગરમ ન કરો • ધીમો/મધ્યમ તાપ • માત્ર લાકડા કે સિલિકોન ચમચો (ધાતુનો નહીં!) • ઉઝરડાવાળા પેન બદલો (અથવા લોખંડ/સ્ટીલ વાપરો).",
 
         checkTitle: "પરિવાર હીરો ચેકલિસ્ટ",
-        checkSub: "બધી 5 આદતો પર ટૅપ કરીને કન્ફેટી જુઓ!",
+        checkSub: "બધી 4 આદતો પર ટૅપ કરીને કન્ફેટી જુઓ!",
         celebrate: "🌟 શાબાશ! આજે તમારો પરિવાર હેલ્ધી ચેક કિચન હીરો છે!",
         checks: [
           "ફળ-શાકભાજી વહેતા પાણીમાં ધોયા",
           "દ્રાક્ષને બેકિંગ સોડા / 2% મીઠામાં પલાળી",
           "ગરમ ચા માટે સ્ટીલ/કાચ/માટીનો કપ લીધો",
-          "નોન-સ્ટિક પેન ધીમા–મધ્યમ તાપે રાખ્યું",
-          "લાકડા કે સિલિકોનનો ચમચો વાપર્યો (ધાતુનો નહીં)"
+          "નોન-સ્ટિક પેન ધીમા–મધ્યમ તાપે રાખ્યું"
         ],
 
         curatorTitle: "💚 અમારા ક્યુરેટર્સનો વિશેષ આભાર",
@@ -754,7 +751,7 @@
     };
 
     let currentLang = 'en';
-    let checkedItems = [false, false, false, false, false];
+    let checkedItems = [false, false, false, false];
     let timerSeconds = 15 * 60;
     let timerInterval = null;
     let grapesClean = false;
