@@ -1,0 +1,931 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthyGood — Interactive Family Kitchen Story</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f1f5f9;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+  </style>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(12px) scale(0.5); opacity: 0; }
+      30% { opacity: 0.95; }
+      100% { transform: translateY(-30px) scale(1.25); opacity: 0; }
+    }
+    @keyframes waterfall {
+      0% { transform: translateY(-10px); opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { transform: translateY(20px); opacity: 0; }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(6px) scaleX(0.95); opacity: 0; }
+      45% { opacity: 0.9; }
+      100% { transform: translateY(-22px) scaleX(1.25); opacity: 0; }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes sparklePop {
+      0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.65; }
+      50% { transform: scale(1.25) rotate(20deg); opacity: 1; }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110px) rotate(360deg); opacity: 0; }
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.12); opacity: 0.9; }
+    }
+    .anim-float { animation: floatSlow 3.1s ease-in-out infinite; }
+    .anim-float-alt { animation: floatAlt 3.6s ease-in-out infinite; }
+    .anim-bubble-1 { animation: bubbleRise 2.0s ease-in infinite; }
+    .anim-bubble-2 { animation: bubbleRise 2.4s ease-in 0.6s infinite; }
+    .anim-bubble-3 { animation: bubbleRise 1.8s ease-in 1.1s infinite; }
+    .anim-fall-1 { animation: waterfall 1.1s linear infinite; }
+    .anim-fall-2 { animation: waterfall 1.1s linear 0.35s infinite; }
+    .anim-fall-3 { animation: waterfall 1.1s linear 0.7s infinite; }
+    .anim-steam-1 { animation: steamRise 2.1s ease-out infinite; }
+    .anim-steam-2 { animation: steamRise 2.1s ease-out 0.7s infinite; }
+    .anim-wiggle { animation: wiggle 2.4s ease-in-out infinite; transform-origin: center; }
+    .anim-sparkle { animation: sparklePop 1.7s ease-in-out infinite; transform-origin: center; }
+    .anim-pop { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-ring { animation: pulseRing 2.5s ease-in-out infinite; transform-origin: center; }
+    .bar-fill { transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .residue-haze { transition: opacity 0.65s ease, transform 0.65s ease; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+
+  <!-- Language Selection Overlay (Lush Full-Color Card) -->
+  <div id="lang-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-gradient-to-br from-emerald-950/90 via-sky-950/90 to-violet-950/90 backdrop-blur-md">
+    <div class="anim-pop w-full max-w-md rounded-3xl bg-gradient-to-b from-white to-emerald-50 dark:from-slate-900 dark:to-slate-950 border-2 border-emerald-400/40 p-6 sm:p-7 shadow-2xl text-center space-y-5 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-2.5 bg-gradient-to-r from-emerald-400 via-sky-400 to-fuchsia-500"></div>
+
+      <!-- Animated Storybook Scene -->
+      <div class="mx-auto w-full h-36 rounded-2xl bg-gradient-to-br from-sky-400/20 via-emerald-400/20 to-amber-300/25 border border-emerald-400/25 flex items-center justify-center overflow-hidden">
+        <svg viewBox="0 0 240 120" class="w-60 h-32" fill="none">
+          <!-- Glowing Sun -->
+          <circle cx="200" cy="28" r="14" fill="#FBBF24"/>
+          <circle cx="200" cy="28" r="20" stroke="#FBBF24" stroke-width="2" stroke-dasharray="4 4" class="anim-ring"/>
+          <!-- Floating Clouds -->
+          <ellipse cx="44" cy="26" rx="18" ry="8" fill="#FFFFFF" opacity="0.8" class="anim-float"/>
+          <ellipse cx="56" cy="24" rx="12" ry="7" fill="#FFFFFF" opacity="0.85" class="anim-float"/>
+          <!-- Happy Kid -->
+          <circle cx="82" cy="54" r="17" fill="#FDBA74"/>
+          <path d="M65 50 C65 34, 99 34, 99 50 C93 42, 71 42, 65 50Z" fill="#1E293B"/>
+          <circle cx="76" cy="54" r="2.3" fill="#0F172A"/>
+          <circle cx="88" cy="54" r="2.3" fill="#0F172A"/>
+          <path d="M77 61 Q82 66 87 61" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M62 104 C62 78, 102 78, 102 104 Z" fill="#0EA5E9"/>
+          <!-- Smiling Grape & Apple Friends -->
+          <g class="anim-float-alt">
+            <circle cx="144" cy="68" r="18" fill="#EF4444"/>
+            <path d="M144 50 C144 42, 152 38, 159 38 C156 46, 150 50, 144 50Z" fill="#22C55E"/>
+            <circle cx="139" cy="67" r="2.2" fill="#FFFFFF"/>
+            <circle cx="149" cy="67" r="2.2" fill="#FFFFFF"/>
+            <path d="M140 74 Q144 78 148 74" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <g class="anim-float">
+            <circle cx="182" cy="76" r="8" fill="#8B5CF6"/>
+            <circle cx="195" cy="76" r="8" fill="#7C3AED"/>
+            <circle cx="188" cy="88" r="8" fill="#9333EA"/>
+            <path d="M188 67 V59" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="space-y-1.5">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-emerald-500/20 to-sky-500/20 text-emerald-700 dark:text-emerald-300">
+          HealthyGood • Interactive Story
+        </span>
+        <h1 class="text-2xl font-black leading-tight text-slate-900 dark:text-white">
+          Choose Your Language
+        </h1>
+        <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+          अपनी भाषा चुनें • તમારી ભાષા પસંદ કરો
+        </p>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          Vibrant, animated & science-backed kitchen habits for kids & parents!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button onclick="selectLanguage('en')" class="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white px-4 py-3 text-sm font-extrabold shadow-lg hover:brightness-110 active:scale-[0.98] transition cursor-pointer">
+          <span>🌐</span>
+          <span>English</span>
+        </button>
+        <button onclick="selectLanguage('hi')" class="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-4 py-3 text-sm font-extrabold shadow-lg hover:brightness-110 active:scale-[0.98] transition cursor-pointer">
+          <span>🇮🇳</span>
+          <span>हिन्दी</span>
+        </button>
+        <button onclick="selectLanguage('gu')" class="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white px-4 py-3 text-sm font-extrabold shadow-lg hover:brightness-110 active:scale-[0.98] transition cursor-pointer">
+          <span>✨</span>
+          <span>ગુજરાતી</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Zero-Whitespace Full-Color Experience -->
+  <div id="app" class="hidden max-w-5xl mx-auto px-2.5 sm:px-5 py-3 sm:py-5 space-y-3.5 sm:space-y-4">
+
+    <!-- Compact Sticky Header -->
+    <header class="sticky top-2 z-30 flex items-center justify-between gap-2 rounded-2xl bg-[var(--card)]/95 backdrop-blur-md border border-[var(--border)] px-3.5 py-2 shadow-md">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-500 to-sky-500 text-white flex items-center justify-center text-lg shadow-sm shrink-0">🌿</span>
+        <div class="min-w-0">
+          <p class="text-sm font-black truncate" data-i18n="brandTitle"></p>
+          <p class="text-xs text-[var(--muted-foreground)] truncate" data-i18n="brandSub"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0 bg-[var(--secondary)] p-1 rounded-xl">
+        <button id="btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer">EN</button>
+        <button id="btn-hi" onclick="setLanguage('hi')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer">हिन्दी</button>
+        <button id="btn-gu" onclick="setLanguage('gu')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer">ગુજ</button>
+      </div>
+    </header>
+
+    <!-- Full-Color Hero Tile + Interactive Wash Mini-Movie -->
+    <section class="rounded-3xl bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500 text-white p-4 sm:p-6 shadow-lg relative overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-7 space-y-2.5">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-sm px-3 py-1 text-xs font-extrabold">
+            <span>✨</span>
+            <span data-i18n="heroBadge"></span>
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight" data-i18n="heroTitle"></h1>
+          <p class="text-xs sm:text-sm text-white/90 leading-relaxed" data-i18n="heroDesc"></p>
+
+          <!-- 4 Quick Stat Tiles inside Hero (Zero wasted space) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+            <div class="rounded-xl bg-white/15 backdrop-blur-sm p-2.5 text-center">
+              <div class="text-base sm:text-lg font-black">20–50%</div>
+              <div class="text-xs text-white/85 font-semibold" data-i18n="stat1"></div>
+            </div>
+            <div class="rounded-xl bg-white/15 backdrop-blur-sm p-2.5 text-center">
+              <div class="text-base sm:text-lg font-black">60–80%+</div>
+              <div class="text-xs text-white/85 font-semibold" data-i18n="stat2"></div>
+            </div>
+            <div class="rounded-xl bg-white/15 backdrop-blur-sm p-2.5 text-center">
+              <div class="text-base sm:text-lg font-black">~25,000</div>
+              <div class="text-xs text-white/85 font-semibold" data-i18n="stat3"></div>
+            </div>
+            <div class="rounded-xl bg-white/15 backdrop-blur-sm p-2.5 text-center">
+              <div class="text-base sm:text-lg font-black">&lt;260°C</div>
+              <div class="text-xs text-white/85 font-semibold" data-i18n="stat4"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Animated Grape-Washing Mini-Movie -->
+        <div class="md:col-span-5 flex flex-col items-center gap-2.5">
+          <div class="w-full h-44 sm:h-48 rounded-2xl bg-gradient-to-b from-sky-100 to-emerald-50 border-2 border-white/40 shadow-inner flex items-center justify-center relative overflow-hidden">
+            <svg viewBox="0 0 220 160" class="w-full h-full max-w-[230px]" fill="none">
+              <!-- Animated Water Waves -->
+              <path d="M24 106 C24 146, 196 146, 196 106 Z" fill="#0EA5E9" opacity="0.28"/>
+              <path d="M28 106 Q68 98 110 106 T192 106" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
+              <!-- Rising Bubbles -->
+              <circle cx="56" cy="98" r="5" fill="#38BDF8" class="anim-bubble-1"/>
+              <circle cx="158" cy="100" r="4.5" fill="#10B981" class="anim-bubble-2"/>
+              <circle cx="110" cy="94" r="4" fill="#A855F7" class="anim-bubble-3"/>
+              <!-- Grape Cluster -->
+              <g class="anim-float">
+                <circle cx="96" cy="56" r="13" fill="#8B5CF6"/>
+                <circle cx="120" cy="56" r="13" fill="#7C3AED"/>
+                <circle cx="108" cy="74" r="13" fill="#9333EA"/>
+                <circle cx="130" cy="72" r="11.5" fill="#A855F7"/>
+                <circle cx="86" cy="72" r="11.5" fill="#A855F7"/>
+                <circle cx="108" cy="92" r="11.5" fill="#7C3AED"/>
+                <path d="M108 42 V28" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+                <path d="M108 33 C119 24, 132 30, 127 39 C120 43, 112 39, 108 33Z" fill="#22C55E"/>
+                <!-- Happy Eyes -->
+                <circle cx="103" cy="73" r="2.2" fill="#FFFFFF"/>
+                <circle cx="113" cy="73" r="2.2" fill="#FFFFFF"/>
+                <path d="M103 79 Q108 84 113 79" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <!-- Residue Haze -->
+              <g id="grape-haze" class="residue-haze">
+                <ellipse cx="108" cy="72" rx="38" ry="29" fill="#64748B" opacity="0.52"/>
+                <circle cx="90" cy="64" r="3.5" fill="#334155" opacity="0.75"/>
+                <circle cx="124" cy="76" r="3" fill="#334155" opacity="0.75"/>
+                <circle cx="108" cy="54" r="3.2" fill="#334155" opacity="0.75"/>
+              </g>
+              <!-- Sparkles -->
+              <g id="grape-sparkles" class="opacity-0 transition-opacity duration-500">
+                <path d="M44 40 L47 48 L55 51 L47 54 L44 62 L41 54 L33 51 L41 48 Z" fill="#FBBF24" class="anim-sparkle"/>
+                <path d="M174 36 L177 43 L184 46 L177 49 L174 56 L171 49 L164 46 L171 43 Z" fill="#10B981" class="anim-sparkle"/>
+                <path d="M168 84 L170 89 L175 91 L170 93 L168 98 L166 93 L161 91 L166 89 Z" fill="#0284C7" class="anim-sparkle"/>
+              </g>
+            </svg>
+          </div>
+          <button id="wash-demo-btn" onclick="toggleWashDemo()" class="w-full rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 px-4 py-2.5 text-xs font-black shadow-md hover:brightness-105 active:scale-95 transition cursor-pointer"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 1: 4 Lush Full-Color Animated Story Tiles -->
+    <section class="space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <h2 class="text-lg sm:text-xl font-black" data-i18n="part1Title"></h2>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" data-i18n="part1Sub"></span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+        <!-- Tile 1: Ocean Blue -->
+        <article class="rounded-3xl bg-gradient-to-br from-sky-500 to-blue-600 text-white p-4 sm:p-5 shadow-md flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <!-- Animated Waterfall & Apple Scene -->
+            <div class="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 overflow-hidden">
+              <svg viewBox="0 0 72 72" class="w-18 h-18" fill="none">
+                <path d="M14 14 H38 C43 14 46 17 46 22 V25" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="46" cy="29" r="3" fill="#BAE6FD" class="anim-fall-1"/>
+                <circle cx="41" cy="34" r="2.5" fill="#E0F2FE" class="anim-fall-2"/>
+                <circle cx="50" cy="33" r="2.5" fill="#BAE6FD" class="anim-fall-3"/>
+                <circle cx="42" cy="52" r="11" fill="#EF4444"/>
+                <path d="M42 41 C42 36 47 33 51 34" stroke="#4ADE80" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="25" cy="54" rx="8" ry="5" fill="#FDBA74"/>
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-white/25" data-i18n="step1Badge"></span>
+              <h3 class="text-base sm:text-lg font-black leading-snug" data-i18n="step1Title"></h3>
+              <p class="text-xs text-white/90 leading-relaxed" data-i18n="step1Body"></p>
+            </div>
+          </div>
+          <div class="text-xs font-bold px-3 py-2 rounded-xl bg-black/20" data-i18n="step1Fact"></div>
+        </article>
+
+        <!-- Tile 2: Emerald Teal -->
+        <article class="rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-4 sm:p-5 shadow-md flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <!-- Animated Fizzing Soak Bowl -->
+            <div class="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 overflow-hidden">
+              <svg viewBox="0 0 72 72" class="w-18 h-18" fill="none">
+                <path d="M12 36 C12 58, 60 58, 60 36 Z" fill="#A7F3D0" opacity="0.45"/>
+                <path d="M14 36 H58" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="24" cy="28" r="3.5" fill="#BAE6FD" class="anim-bubble-1"/>
+                <circle cx="44" cy="26" r="3" fill="#FDE68A" class="anim-bubble-2"/>
+                <circle cx="35" cy="22" r="2.5" fill="#FFFFFF" class="anim-bubble-3"/>
+                <circle cx="31" cy="44" r="6" fill="#A855F7" class="anim-wiggle"/>
+                <circle cx="43" cy="45" r="5.5" fill="#8B5CF6" class="anim-wiggle"/>
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-white/25" data-i18n="step2Badge"></span>
+              <h3 class="text-base sm:text-lg font-black leading-snug" data-i18n="step2Title"></h3>
+              <p class="text-xs text-white/90 leading-relaxed" data-i18n="step2Body"></p>
+            </div>
+          </div>
+          <div class="text-xs font-bold px-3 py-2 rounded-xl bg-black/20" data-i18n="step2Fact"></div>
+        </article>
+
+        <!-- Tile 3: Sunny Mango Amber -->
+        <article class="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 text-white p-4 sm:p-5 shadow-md flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <!-- Animated Peeling Produce -->
+            <div class="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 overflow-hidden">
+              <svg viewBox="0 0 72 72" class="w-18 h-18" fill="none">
+                <circle cx="34" cy="40" r="15" fill="#FDE68A" opacity="0.4"/>
+                <circle cx="34" cy="40" r="11" fill="#FEF08A"/>
+                <path d="M46 22 C54 22, 57 34, 50 42" stroke="#4ADE80" stroke-width="5" stroke-linecap="round" class="anim-wiggle"/>
+                <path d="M20 30 C14 38, 16 49, 23 53" stroke="#22C55E" stroke-width="4.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-white/25" data-i18n="step3Badge"></span>
+              <h3 class="text-base sm:text-lg font-black leading-snug" data-i18n="step3Title"></h3>
+              <p class="text-xs text-white/90 leading-relaxed" data-i18n="step3Body"></p>
+            </div>
+          </div>
+          <div class="text-xs font-bold px-3 py-2 rounded-xl bg-black/20" data-i18n="step3Fact"></div>
+        </article>
+
+        <!-- Tile 4: Berry Rose -->
+        <article class="rounded-3xl bg-gradient-to-br from-rose-500 to-pink-600 text-white p-4 sm:p-5 shadow-md flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <!-- Animated Steaming Blanching Pot -->
+            <div class="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 overflow-hidden">
+              <svg viewBox="0 0 72 72" class="w-18 h-18" fill="none">
+                <rect x="16" y="34" width="40" height="22" rx="6" fill="#FFFFFF" opacity="0.9"/>
+                <path d="M11 39 H16 M56 39 H61" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="29" cy="34" r="5" fill="#4ADE80" class="anim-float"/>
+                <circle cx="43" cy="34" r="5" fill="#FB923C" class="anim-float-alt"/>
+                <path d="M26 26 Q30 18 26 11" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" class="anim-steam-1"/>
+                <path d="M37 26 Q41 18 37 11" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" class="anim-steam-2"/>
+                <path d="M47 26 Q51 18 47 11" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" class="anim-steam-1"/>
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-white/25" data-i18n="step4Badge"></span>
+              <h3 class="text-base sm:text-lg font-black leading-snug" data-i18n="step4Title"></h3>
+              <p class="text-xs text-white/90 leading-relaxed" data-i18n="step4Body"></p>
+            </div>
+          </div>
+          <div class="text-xs font-bold px-3 py-2 rounded-xl bg-black/20" data-i18n="step4Fact"></div>
+        </article>
+
+      </div>
+
+      <!-- Comparison Chart + Kid Soak Timer (Tight Grid, Zero Gap) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-7 rounded-3xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-black" data-i18n="chartTitle"></h3>
+            <span class="text-xs font-bold text-[var(--muted-foreground)]" data-i18n="chartNote"></span>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="space-y-1">
+              <div class="flex justify-between font-bold"><span data-i18n="bar1Label"></span><span class="font-mono text-sky-600 dark:text-sky-400">20–50%</span></div>
+              <div class="h-3 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="bar-fill h-full rounded-full bg-gradient-to-r from-sky-400 to-blue-500" style="width: 38%"></div></div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between font-bold"><span data-i18n="bar2Label"></span><span class="font-mono text-violet-600 dark:text-violet-400">40–60%</span></div>
+              <div class="h-3 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="bar-fill h-full rounded-full bg-gradient-to-r from-violet-400 to-purple-500" style="width: 56%"></div></div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between font-bold"><span data-i18n="bar3Label"></span><span class="font-mono text-emerald-600 dark:text-emerald-400">60–80%+</span></div>
+              <div class="h-3 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="bar-fill h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-500" style="width: 78%"></div></div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between font-bold"><span data-i18n="bar4Label"></span><span class="font-mono text-rose-600 dark:text-rose-400">35–85%+</span></div>
+              <div class="h-3 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="bar-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-rose-500" style="width: 82%"></div></div>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="systemicNote"></p>
+        </div>
+
+        <div class="md:col-span-5 rounded-3xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white p-4 sm:p-5 flex flex-col justify-between space-y-2.5 shadow-md">
+          <div>
+            <h3 class="text-sm font-black flex items-center gap-1.5"><span>⏱️</span><span data-i18n="timerTitle"></span></h3>
+            <p class="text-xs text-white/90 mt-0.5" data-i18n="timerDesc"></p>
+          </div>
+          <div class="text-center py-1">
+            <div id="timer-display" class="text-4xl font-black font-mono tracking-tight">15:00</div>
+            <p id="timer-status" class="text-xs font-bold text-white/90 mt-0.5" data-i18n="timerReady"></p>
+          </div>
+          <div class="flex gap-2">
+            <button id="timer-btn" onclick="toggleTimer()" class="flex-1 rounded-xl bg-white text-emerald-700 px-3 py-2.5 text-xs font-black shadow-sm hover:brightness-95 active:scale-95 transition cursor-pointer" data-i18n="timerStart"></button>
+            <button onclick="resetTimer()" class="rounded-xl bg-black/20 text-white px-3 py-2.5 text-xs font-bold hover:bg-black/30 transition cursor-pointer" data-i18n="timerReset"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 2: 2 Vibrant Kitchen Swap Tiles -->
+    <section class="space-y-2.5">
+      <div class="px-1">
+        <h2 class="text-lg sm:text-xl font-black" data-i18n="part2Title"></h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- Cup Swap Tile -->
+        <article class="rounded-3xl bg-gradient-to-br from-fuchsia-600 to-purple-700 text-white p-4 sm:p-5 space-y-3 shadow-md">
+          <div class="flex items-center gap-3.5">
+            <div class="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 72 72" class="w-18 h-18" fill="none">
+                <path d="M24 20 Q27 13 24 7" stroke="#FDE68A" stroke-width="2.8" stroke-linecap="round" class="anim-steam-1"/>
+                <path d="M36 20 Q39 13 36 7" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" class="anim-steam-2"/>
+                <path d="M48 20 Q51 13 48 7" stroke="#FDE68A" stroke-width="2.8" stroke-linecap="round" class="anim-steam-1"/>
+                <path d="M20 26 H52 L47 58 H25 Z" fill="#FDE68A" stroke="#FFFFFF" stroke-width="2.5"/>
+                <circle cx="31" cy="40" r="2.5" fill="#EF4444" class="anim-bubble-1"/>
+                <circle cx="40" cy="46" r="2.5" fill="#EF4444" class="anim-bubble-2"/>
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-white/25" data-i18n="cupTag"></span>
+              <h3 class="text-base font-black leading-snug" data-i18n="cupTitle"></h3>
+              <p class="text-xs text-white/90 leading-relaxed" data-i18n="cupBody"></p>
+            </div>
+          </div>
+          <div class="rounded-xl bg-black/25 p-3 text-xs space-y-0.5">
+            <p class="font-black text-emerald-300" data-i18n="cupSwapTitle"></p>
+            <p class="text-white/95 font-semibold" data-i18n="cupSwapBody"></p>
+          </div>
+        </article>
+
+        <!-- Pan Swap Tile -->
+        <article class="rounded-3xl bg-gradient-to-br from-slate-800 to-indigo-900 text-white p-4 sm:p-5 space-y-3 shadow-md">
+          <div class="flex items-center gap-3.5">
+            <div class="w-20 h-20 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 72 72" class="w-18 h-18" fill="none">
+                <ellipse cx="32" cy="44" rx="19" ry="9" fill="#94A3B8"/>
+                <ellipse cx="32" cy="42" rx="15" ry="6" fill="#1E293B"/>
+                <path d="M50 44 L64 36" stroke="#CBD5E1" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M22 18 L32 40" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" class="anim-wiggle"/>
+                <ellipse cx="20" cy="17" rx="4.5" ry="6" fill="#FBBF24" class="anim-wiggle"/>
+                <path d="M31 26 Q34 18 31 11" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" class="anim-steam-1"/>
+                <path d="M40 26 Q43 18 40 11" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" class="anim-steam-2"/>
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-400/25 text-amber-300" data-i18n="panTag"></span>
+              <h3 class="text-base font-black leading-snug" data-i18n="panTitle"></h3>
+              <p class="text-xs text-white/90 leading-relaxed" data-i18n="panBody"></p>
+            </div>
+          </div>
+          <div class="rounded-xl bg-black/30 p-3 text-xs space-y-0.5">
+            <p class="font-black text-amber-300" data-i18n="panSwapTitle"></p>
+            <p class="text-white/95 font-semibold" data-i18n="panSwapBody"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Family Hero Checklist -->
+    <section class="rounded-3xl bg-gradient-to-br from-emerald-500/15 via-sky-500/15 to-violet-500/15 border-2 border-[var(--border)] p-4 sm:p-5 space-y-3 relative overflow-hidden">
+      <div id="confetti-layer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 relative z-10">
+        <div>
+          <h2 class="text-lg font-black flex items-center gap-2"><span>🏆</span><span data-i18n="checkTitle"></span></h2>
+          <p class="text-xs text-[var(--muted-foreground)]" data-i18n="checkSub"></p>
+        </div>
+        <span id="score-badge" class="inline-flex items-center rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white px-4 py-1 text-xs font-black shadow-sm">0 / 5</span>
+      </div>
+      <div id="checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2 relative z-10"></div>
+      <div id="celebration-banner" class="hidden rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white p-3.5 text-center text-xs sm:text-sm font-black shadow-md anim-pop relative z-10" data-i18n="celebrate"></div>
+    </section>
+
+    <!-- Compact Research Sources & Special Thanks Footer -->
+    <footer class="rounded-2xl bg-[var(--secondary)]/80 border border-[var(--border)] p-3.5 text-xs text-[var(--muted-foreground)] space-y-2">
+      <div class="rounded-xl bg-gradient-to-r from-emerald-500/15 via-sky-500/15 to-violet-500/15 border border-emerald-500/25 p-3 text-[var(--foreground)]">
+        <p class="font-black text-emerald-700 dark:text-emerald-300" data-i18n="curatorTitle"></p>
+        <p class="mt-0.5 leading-relaxed" data-i18n="curatorBody"></p>
+      </div>
+      <div class="space-y-1">
+        <p class="font-extrabold text-[var(--foreground)]" data-i18n="sourcesTitle"></p>
+        <ul class="list-disc pl-4 space-y-0.5">
+          <li data-i18n="src1"></li>
+          <li data-i18n="src2"></li>
+          <li data-i18n="src3"></li>
+        </ul>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const i18n = {
+      en: {
+        brandTitle: "Healthy Guide & Family",
+        brandSub: "Small Kitchen Habits, Lifelong Health",
+        heroBadge: "Kid-Friendly • Science-Backed",
+        heroTitle: "Cleaner Fruits, Safer Cups & Smarter Cooking",
+        heroDesc: "4 colorful washing steps and 2 everyday swaps cut down surface pesticides, microplastics & pan fumes.",
+        stat1: "Plain Water",
+        stat2: "Baking Soda",
+        stat3: "Cup Particles",
+        stat4: "Safe Pan Heat",
+        washDemoBtn: "🫧 Tap to Wash the Grapes!",
+        washDoneBtn: "✨ Sparkling Clean! (Tap to Reset)",
+
+        part1Title: "🍇 4 Crisp Steps to Wash Produce",
+        part1Sub: "Grapes, apples & daily veggies",
+
+        step1Badge: "Step 1",
+        step1Title: "Rinse Under Running Water",
+        step1Body: "Hold produce under cool running water for 30–60 sec. Rub firm fruits (apples, tomatoes) with hands/soft brush; shake grapes in a strainer.",
+        step1Fact: "🔬 Removes ~20–50% of loose dirt & water-soluble spray.",
+
+        step2Badge: "Step 2 • Exact 2% Salt / 1% Soda Recipe",
+        step2Title: "How to Make the Wash Solution",
+        step2Body: "In 1 Liter (4 cups) water, dissolve 1 level tbsp salt (~20g = 2% solution) OR 2 level tsp baking soda (~10g = 1% solution). Soak 10–15 mins, then rinse clean!",
+        step2Fact: "🔬 Baking soda removes 60–80%+ (2% salt ~40–60%) of surface residues.",
+
+        step3Badge: "Step 3",
+        step3Title: "Wash First, Then Peel & Trim",
+        step3Body: "Always wash before peeling so knife doesn't push dirt inside. Peel thick-skinned produce & discard the outer 1–2 leaves of cabbage/lettuce.",
+        step3Fact: "🔬 Removes virtually all surface & near-skin residues.",
+
+        step4Badge: "Step 4",
+        step4Title: "Blanch 1–3 Mins & Discard Water",
+        step4Body: "Drop washed veggies (spinach, cauliflower, okra) into boiling water for 1–3 mins, then drain & throw away the water (never reuse for curry).",
+        step4Fact: "🔬 Cuts 35–85%+ of heat-sensitive residues.",
+
+        chartTitle: "How Much Surface Residue Drops?",
+        chartNote: "PMC & ScienceDirect ranges",
+        bar1Label: "Plain Running Water",
+        bar2Label: "2% Salt-Water Soak",
+        bar3Label: "1% Baking Soda Soak (15 min)",
+        bar4Label: "Blanching / Cooking",
+        systemicNote: "💡 Systemic pesticides inside plant flesh cannot be washed off—eating a variety of seasonal produce helps.",
+
+        timerTitle: "15-Min Grape Soak Timer",
+        timerDesc: "Kids can tap Start while grapes take their bath!",
+        timerReady: "Ready to soak!",
+        timerRunning: "Bubbles at work…",
+        timerDone: "Time’s up! Rinse clean 🎉",
+        timerStart: "Start 15:00",
+        timerPause: "Pause",
+        timerReset: "Reset",
+
+        part2Title: "☕ 2 Simple Everyday Kitchen Swaps",
+
+        cupTag: "Microplastic Alert",
+        cupTitle: "Skip Paper Cups for Hot Tea & Coffee",
+        cupBody: "Hot water (85–90°C) for 15 mins in plastic-lined paper cups releases ~25,000 micron-sized microplastics per 100 ml cup.",
+        cupSwapTitle: "✅ Easy Family Swap",
+        cupSwapBody: "Use stainless steel, glass, ceramic mugs, or clay kulhads.",
+
+        panTag: "High-Heat Warning",
+        panTitle: "Keep Non-Stick Pans on Low–Medium Heat",
+        panBody: "Overheating an empty PTFE pan above 260°C (500°F) breaks down the coating and releases irritating fumes.",
+        panSwapTitle: "🍳 4 Golden Pan Rules",
+        panSwapBody: "Never heat empty • Low/medium flame • Wood/silicone spoons • Retire scratched pans (or use Cast Iron / Steel).",
+
+        checkTitle: "Family Hero Checklist",
+        checkSub: "Tap all 5 habits to launch confetti!",
+        celebrate: "🌟 Woohoo! Your family is a HealthyGood Kitchen Hero today!",
+        checks: [
+          "Washed fruit under running water",
+          "Used baking soda / 2% salt soak for grapes",
+          "Used steel, glass, or clay cup for hot tea",
+          "Cooked on low–medium heat on non-stick pan",
+          "Used wooden or silicone spoon (no metal)"
+        ],
+
+        curatorTitle: "💚 Special Thanks to Our Curators",
+        curatorBody: "Curated with care from biotechnology, food science & data analytics insights to help everyday families live healthier.",
+        sourcesTitle: "📚 Research & Evidence Sources",
+        src1: "Produce Washing & Blanching: PubMed Central (PMC) & ScienceDirect reviews on NaCl (2%), NaHCO₃ (1–5%), peeling & blanching.",
+        src2: "Paper Cup Microplastics: Journal of Hazardous Materials (ScienceDirect / IIT Kharagpur) — 85–90°C water, 15-min exposure.",
+        src3: "Non-Stick Cookware: FDA, EFSA & ScienceDirect/PMC toxicology reviews on PTFE stability (<260°C) & retiring scratched pans."
+      },
+      hi: {
+        brandTitle: "Healthy Guide और परिवार",
+        brandSub: "रसोई की छोटी आदतें, जीवनभर का स्वास्थ्य",
+        heroBadge: "बच्चों के लिए मज़ेदार • विज्ञान-आधारित",
+        heroTitle: "साफ़ फल-सब्ज़ियाँ, सुरक्षित कप और समझदार कुकिंग",
+        heroDesc: "4 आसान धुलाई के तरीके और 2 छोटे बदलाव कीटनाशक, माइक्रोप्लास्टिक और पैन के धुएं से बचाते हैं।",
+        stat1: "सादा पानी",
+        stat2: "बेकिंग सोडा",
+        stat3: "कप के कण",
+        stat4: "सुरक्षित आंच",
+        washDemoBtn: "🫧 अंगूर धोने के लिए टैप करें!",
+        washDoneBtn: "✨ एकदम चमकदार! (फिर से देखें)",
+
+        part1Title: "🍇 फल-सब्ज़ी साफ़ करने के 4 आसान स्टेप्स",
+        part1Sub: "अंगूर, सेब और रोज़ की सब्ज़ियाँ",
+
+        step1Badge: "स्टेप 1",
+        step1Title: "बहते पानी में 30–60 सेकंड धोएं",
+        step1Body: "सेब, टमाटर को हल्के हाथ से रगड़ें; अंगूर को छलनी में रखकर बहते ठंडे पानी में 30–60 सेकंड हिलाते हुए धोएं।",
+        step1Fact: "🔬 ऊपरी धूल व ~20–50% कीटनाशक हटते हैं।",
+
+        step2Badge: "स्टेप 2 • 2% नमक / 1% सोडा घोल विधि",
+        step2Title: "धोने का घोल कैसे बनाएं?",
+        step2Body: "1 लीटर (4 कप) पानी में 1 बड़ा चम्मच नमक (~20g = 2% घोल) या 2 छोटे चम्मच बेकिंग सोडा (~10g = 1% घोल) घोलें। 10–15 मिनट भिगोएं, फिर साफ पानी से धो लें!",
+        step2Fact: "🔬 बेकिंग सोडा से 60–80%+ (2% नमक से ~40–60%) अवशेष कम होते हैं।",
+
+        step3Badge: "स्टेप 3",
+        step3Title: "पहले धोएं, फिर छीलें और पत्ते हटाएं",
+        step3Body: "काटने/छीलने से पहले धोएं ताकि गंदगी अंदर न जाए। मोटे छिलके उतारें और पत्तागोभी/सलाद के बाहरी 1–2 पत्ते हटा दें।",
+        step3Fact: "🔬 सतह के लगभग सभी अवशेष निकल जाते हैं।",
+
+        step4Badge: "स्टेप 4",
+        step4Title: "1–3 मिनट ब्लांच करें और पानी फेंक दें",
+        step4Body: "धोई हुई सब्ज़ियां (पालक, गोभी, भिंडी) 1–3 मिनट उबलते पानी में डालें, फिर उस पानी को छानकर फेंक दें (सब्ज़ी/दाल में न डालें)।",
+        step4Fact: "🔬 35–85%+ तक अवशेष कम होते हैं।",
+
+        chartTitle: "सतह के कीटनाशक कितने कम होते हैं?",
+        chartNote: "PMC और ScienceDirect शोध",
+        bar1Label: "सादा बहता पानी",
+        bar2Label: "2% नमक-पानी का घोल",
+        bar3Label: "1% बेकिंग सोडा (15 मिनट)",
+        bar4Label: "ब्लांचिंग / पकाना",
+        systemicNote: "💡 पौधे के अंदर समाए 'सिस्टेमिक' कीटनाशक धोने से नहीं निकलते—मौसमी फल-सब्ज़ियाँ बदल-बदल कर खाएं।",
+
+        timerTitle: "15-मिनट अंगूर सोक टाइमर",
+        timerDesc: "अंगूर भीगते समय बच्चे Start दबाकर देख सकते हैं!",
+        timerReady: "भिगोने के लिए तैयार!",
+        timerRunning: "सफाई जारी है…",
+        timerDone: "समय पूरा! अब साफ धो लें 🎉",
+        timerStart: "शुरू करें 15:00",
+        timerPause: "रोकें",
+        timerReset: "रीसेट",
+
+        part2Title: "☕ रोज़मर्रा के 2 ज़रूरी रसोई बदलाव",
+
+        cupTag: "माइक्रोप्लास्टिक अलर्ट",
+        cupTitle: "गर्म चाय-कॉफी के लिए पेपर कप छोड़ें",
+        cupBody: "Journal of Hazardous Materials शोध के अनुसार 15 मिनट गर्म पानी (85–90°C) रखने से ~25,000 माइक्रोप्लास्टिक कण (100 ml में) घुल सकते हैं।",
+        cupSwapTitle: "✅ आसान विकल्प",
+        cupSwapBody: "स्टील, कांच, सिरेमिक मग या मिट्टी के कुल्हड़ इस्तेमाल करें।",
+
+        panTag: "तेज़ आंच से सावधान",
+        panTitle: "नॉन-स्टिक पैन को धीमी–मध्यम आंच पर रखें",
+        panBody: "खाली PTFE पैन को 260°C से ऊपर गर्म करने पर कोटिंग टूटती है और हानिकारक धुआं निकल सकता है।",
+        panSwapTitle: "🍳 4 सुनहरे नियम",
+        panSwapBody: "खाली गर्म न करें • धीमी/मध्यम आंच • लकड़ी/सिलिकॉन चम्मच • खरोंच वाले पैन बदल दें (या लोहा/स्टील चुनें)।",
+
+        checkTitle: "परिवार हीरो चेकलिस्ट",
+        checkSub: "सभी 5 आदतों पर टैप करके कन्फेटी चलाएं!",
+        celebrate: "🌟 शाबाश! आज आपका परिवार HealthyGood किचन हीरो है!",
+        checks: [
+          "फल-सब्ज़ी को बहते पानी में धोया",
+          "अंगूर को बेकिंग सोडा / 2% नमक में भिगोया",
+          "गर्म चाय के लिए स्टील/कांच/मिट्टी का कप लिया",
+          "नॉन-स्टिक पैन पर धीमी–मध्यम आंच रखी",
+          "लकड़ी या सिलिकॉन चम्मच का इस्तेमाल किया"
+        ],
+
+        curatorTitle: "💚 हमारे क्यूरेटर्स का विशेष धन्यवाद",
+        curatorBody: "हर परिवार के बेहतर स्वास्थ्य के लिए बायोटेक्नोलॉजी, फूड साइंस और डेटा एनालिटिक्स की समझ के साथ तैयार।",
+        sourcesTitle: "📚 वैज्ञानिक शोध स्रोत",
+        src1: "फल-सब्ज़ी धुलाई: PubMed Central (PMC) और ScienceDirect में नमक (2%), बेकिंग सोडा (1–5%), छिलका उतारने व ब्लांचिंग पर शोध।",
+        src2: "पेपर कप माइक्रोप्लास्टिक: Journal of Hazardous Materials (ScienceDirect / IIT खड़गपुर) — 85–90°C पानी, 15 मिनट।",
+        src3: "नॉन-स्टिक बर्तन: FDA, EFSA और ScienceDirect/PMC शोध — PTFE सीमा (<260°C) व खरोंच वाले पैन बदलने के नियम।"
+      },
+      gu: {
+        brandTitle: "Healthy Guide અને પરિવાર",
+        brandSub: "રસોડાની નાની આદતો, જીવનભરનું સ્વાસ્થ્ય",
+        heroBadge: "બાળકો માટે મજેદાર • વિજ્ઞાન-આધારિત",
+        heroTitle: "સાફ ફળ-શાકભાજી, સુરક્ષિત કપ અને સમજદાર રસોઈ",
+        heroDesc: "ધોવાના 4 સરળ પગલાં અને 2 નાના ફેરફારો જંતુનાશકો, માઇક્રોપ્લાસ્ટિક અને પેનના ધુમાડાથી બચાવે છે.",
+        stat1: "સાદું પાણી",
+        stat2: "બેકિંગ સોડા",
+        stat3: "કપના કણો",
+        stat4: "સુરક્ષિત તાપ",
+        washDemoBtn: "🫧 દ્રાક્ષ ધોવા માટે ટૅપ કરો!",
+        washDoneBtn: "✨ એકદમ ચમકદાર! (ફરી જુઓ)",
+
+        part1Title: "🍇 ફળ-શાકભાજી સાફ કરવાના 4 સરળ પગલાં",
+        part1Sub: "દ્રાક્ષ, સફરજન અને રોજની શાકભાજી",
+
+        step1Badge: "પગલું 1",
+        step1Title: "વહેતા પાણીમાં 30–60 સેકન્ડ ધોવો",
+        step1Body: "સફરજન, ટામેટાંને હાથેથી હળવા ઘસો; દ્રાક્ષને ચારણીમાં મૂકી વહેતા ઠંડા પાણીમાં 30–60 સેકન્ડ હલાવીને ધોવો.",
+        step1Fact: "🔬 ઉપરની ધૂળ અને ~20–50% જંતુનાશક દૂર થાય છે.",
+
+        step2Badge: "પગલું 2 • 2% મીઠું / 1% સોડા બનાવવાની રીત",
+        step2Title: "ધોવાનું દ્રાવણ કેવી રીતે બનાવવું?",
+        step2Body: "1 લિટર (4 કપ) પાણીમાં 1 મોટો ચમચો મીઠું (~20g = 2% દ્રાવણ) અથવા 2 નાની ચમચી બેકિંગ સોડા (~10g = 1% દ્રાવણ) ઓગાળો. 10–15 મિનિટ પલાળી સાફ પાણીથી ધોઈ લો!",
+        step2Fact: "🔬 બેકિંગ સોડાથી 60–80%+ (2% મીઠાથી ~40–60%) અવશેષો ઘટે છે.",
+
+        step3Badge: "પગલું 3",
+        step3Title: "પહેલા ધોવો, પછી છાલ ઉતારો",
+        step3Body: "છાલ ઉતારતા પહેલા ધોવો જેથી છરીથી ગંદકી અંદર ન જાય. જાડી છાલ ઉતારો અને કોબીજના બહારના 1–2 પાંદડા કાઢી નાખો.",
+        step3Fact: "🔬 સપાટીના લગભગ બધા જ અવશેષો દૂર થાય છે.",
+
+        step4Badge: "પગલું 4",
+        step4Title: "1–3 મિનિટ બ્લાન્ચ કરી પાણી ફેંકી દો",
+        step4Body: "ધોયેલા શાકભાજી (પાલક, ફ્લાવર, ભીંડા) 1–3 મિનિટ ઉકળતા પાણીમાં નાખી, તે પાણી ગાળીને ફેંકી દો (શાક/દાળમાં ન વાપરો).",
+        step4Fact: "🔬 35–85%+ સુધી ગરમી-સંવેદનશીલ અવશેષો ઘટે છે.",
+
+        chartTitle: "સપાટીના જંતુનાશકો કેટલા ઘટે છે?",
+        chartNote: "PMC અને ScienceDirect સંશોધન",
+        bar1Label: "સાદું વહેતું પાણી",
+        bar2Label: "2% મીઠા-પાણીમાં પલાળવું",
+        bar3Label: "1% બેકિંગ સોડા (15 મિનિટ)",
+        bar4Label: "બ્લાન્ચિંગ / રાંધવું",
+        systemicNote: "💡 છોડની અંદર ઉતરેલા 'સિસ્ટેમિક' જંતુનાશકો ધોવાથી જતા નથી—મોસમી ફળ-શાકભાજી બદલી-બદલીને ખાઓ.",
+
+        timerTitle: "15-મિનિટ દ્રાક્ષ સોક ટાઇમર",
+        timerDesc: "દ્રાક્ષ પલળે ત્યારે બાળકો Start દબાવીને ગણતરી જોઈ શકે છે!",
+        timerReady: "પલાળવા માટે તૈયાર!",
+        timerRunning: "સફાઈ ચાલુ છે…",
+        timerDone: "સમય પૂરો! હવે સાફ પાણીથી ધોઈ લો 🎉",
+        timerStart: "શરૂ કરો 15:00",
+        timerPause: "રોકો",
+        timerReset: "રીસેટ",
+
+        part2Title: "☕ રોજબરોજના 2 જરૂરી રસોડા ફેરફારો",
+
+        cupTag: "માઇક્રોપ્લાસ્ટિક એલર્ટ",
+        cupTitle: "ગરમ ચા-કોફી માટે પેપર કપ છોડો",
+        cupBody: "Journal of Hazardous Materials મુજબ 15 મિનિટ ગરમ પાણી (85–90°C) રાખવાથી ~25,000 માઇક્રોપ્લાસ્ટિક કણ (100 ml માં) છૂટી શકે છે.",
+        cupSwapTitle: "✅ સરળ વિકલ્પ",
+        cupSwapBody: "સ્ટીલ, કાચ, સિરામિક મગ અથવા માટીની કુલડી વાપરો.",
+
+        panTag: "વધુ ગરમીથી સાવધાન",
+        panTitle: "નોન-સ્ટિક પેન ધીમા–મધ્યમ તાપે રાખો",
+        panBody: "ખાલી PTFE પેનને 260°C થી વધુ ગરમ કરવાથી કોટિંગ તૂટે છે અને નુકસાનકારક ધુમાડો નીકળી શકે છે.",
+        panSwapTitle: "🍳 4 સોનેરી નિયમો",
+        panSwapBody: "ખાલી પેન ગરમ ન કરો • ધીમો/મધ્યમ તાપ • લાકડા/સિલિકોન ચમચો • ઉઝરડાવાળા પેન બદલો (અથવા લોખંડ/સ્ટીલ વાપરો).",
+
+        checkTitle: "પરિવાર હીરો ચેકલિસ્ટ",
+        checkSub: "બધી 5 આદતો પર ટૅપ કરીને કન્ફેટી જુઓ!",
+        celebrate: "🌟 શાબાશ! આજે તમારો પરિવાર HealthyGood કિચન હીરો છે!",
+        checks: [
+          "ફળ-શાકભાજી વહેતા પાણીમાં ધોયા",
+          "દ્રાક્ષને બેકિંગ સોડા / 2% મીઠામાં પલાળી",
+          "ગરમ ચા માટે સ્ટીલ/કાચ/માટીનો કપ લીધો",
+          "નોન-સ્ટિક પેન ધીમા–મધ્યમ તાપે રાખ્યું",
+          "લાકડા કે સિલિકોનનો ચમચો વાપર્યો"
+        ],
+
+        curatorTitle: "💚 અમારા ક્યુરેટર્સનો વિશેષ આભાર",
+        curatorBody: "દરેક પરિવારના સ્વસ્થ જીવન માટે બાયોટેકનોલોજી, ફૂડ સાયન્સ અને ડેટા એનાલિટિક્સની સમજ સાથે તૈયાર.",
+        sourcesTitle: "📚 વૈજ્ઞાનિક સંશોધન સ્ત્રોતો",
+        src1: "ફળ-શાકભાજી સફાઈ: PubMed Central (PMC) અને ScienceDirect માં મીઠું (2%), બેકિંગ સોડા (1–5%), છાલ ઉતારવી અને બ્લાન્ચિંગ પર સંશોધન.",
+        src2: "પેપર કપ માઇક્રોપ્લાસ્ટિક: Journal of Hazardous Materials (ScienceDirect / IIT ખડગપુર) — 85–90°C પાણી, 15 મિનિટ.",
+        src3: "નોન-સ્ટિક વાસણો: FDA, EFSA અને ScienceDirect/PMC સંશોધન — PTFE મર્યાદા (<260°C) અને ઉઝરડાવાળા પેન બદલવાના નિયમો."
+      }
+    };
+
+    let currentLang = 'en';
+    let checkedItems = [false, false, false, false, false];
+    let timerSeconds = 15 * 60;
+    let timerInterval = null;
+    let grapesClean = false;
+
+    function selectLanguage(lang) {
+      document.getElementById('lang-modal').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      setLanguage(lang);
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = i18n[lang];
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      updateWashDemoText();
+
+      const langs = {
+        en: "bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-sm",
+        hi: "bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-sm",
+        gu: "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-sm"
+      };
+      Object.keys(langs).forEach(code => {
+        const btn = document.getElementById(`btn-${code}`);
+        if (!btn) return;
+        btn.className = code === lang
+          ? `px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer ${langs[code]}`
+          : "px-2.5 py-1 rounded-lg text-xs font-extrabold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer";
+      });
+
+      renderChecklist();
+      updateTimerUI();
+    }
+
+    function toggleWashDemo() {
+      grapesClean = !grapesClean;
+      const haze = document.getElementById('grape-haze');
+      const sparkles = document.getElementById('grape-sparkles');
+      if (grapesClean) {
+        haze.style.opacity = '0';
+        haze.style.transform = 'scale(1.15)';
+        sparkles.classList.remove('opacity-0');
+      } else {
+        haze.style.opacity = '1';
+        haze.style.transform = 'scale(1)';
+        sparkles.classList.add('opacity-0');
+      }
+      updateWashDemoText();
+    }
+
+    function updateWashDemoText() {
+      const btn = document.getElementById('wash-demo-btn');
+      if (!btn) return;
+      btn.textContent = grapesClean ? i18n[currentLang].washDoneBtn : i18n[currentLang].washDemoBtn;
+    }
+
+    function launchConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      layer.innerHTML = '';
+      const colors = ['#10B981', '#38BDF8', '#F59E0B', '#EC4899', '#8B5CF6'];
+      for (let i = 0; i < 30; i++) {
+        const dot = document.createElement('span');
+        dot.style.position = 'absolute';
+        dot.style.left = `${Math.random() * 96}%`;
+        dot.style.top = '0px';
+        dot.style.width = '9px';
+        dot.style.height = '9px';
+        dot.style.borderRadius = i % 2 === 0 ? '999px' : '2px';
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.animation = `confettiFall ${0.9 + Math.random() * 0.9}s ease-out ${Math.random() * 0.3}s forwards`;
+        layer.appendChild(dot);
+      }
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist');
+      const items = i18n[currentLang].checks;
+      container.innerHTML = '';
+
+      items.forEach((label, idx) => {
+        const isDone = checkedItems[idx];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => toggleCheck(idx);
+        btn.className = `flex items-center gap-3 text-left rounded-2xl p-3 border-2 text-xs sm:text-sm transition cursor-pointer ${
+          isDone
+            ? 'bg-emerald-500/15 border-emerald-500 text-[var(--foreground)] font-bold shadow-sm'
+            : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)] hover:border-sky-400'
+        }`;
+        btn.innerHTML = `
+          <span class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 text-xs font-extrabold ${
+            isDone ? 'bg-emerald-500 text-white' : 'border-2 border-[var(--border)] bg-[var(--secondary)]'
+          }">${isDone ? '✓' : ''}</span>
+          <span>${label}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      const count = checkedItems.filter(Boolean).length;
+      document.getElementById('score-badge').textContent = `${count} / ${items.length}`;
+      const banner = document.getElementById('celebration-banner');
+      if (count === items.length) {
+        if (banner.classList.contains('hidden')) launchConfetti();
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function toggleCheck(idx) {
+      checkedItems[idx] = !checkedItems[idx];
+      renderChecklist();
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      const dict = i18n[currentLang];
+      document.getElementById('timer-display').textContent = formatTime(timerSeconds);
+      const btn = document.getElementById('timer-btn');
+      const status = document.getElementById('timer-status');
+      if (timerSeconds === 0) {
+        status.textContent = dict.timerDone;
+        btn.textContent = dict.timerStart;
+      } else if (timerInterval) {
+        status.textContent = dict.timerRunning;
+        btn.textContent = dict.timerPause;
+      } else {
+        status.textContent = dict.timerReady;
+        btn.textContent = dict.timerStart;
+      }
+    }
+
+    function toggleTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+        return;
+      }
+      if (timerSeconds === 0) timerSeconds = 15 * 60;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          updateTimerUI();
+        }
+      }, 1000);
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 15 * 60;
+      updateTimerUI();
+    }
+  </script>
+</body>
+</html>
+
